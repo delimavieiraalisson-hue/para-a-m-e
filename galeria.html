@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nossas fotografias ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fff9f7;
+    color: #684b4b;
+    font-family: 'Poppins', sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 75px 20px 50px;
+    background: linear-gradient(135deg, #fce4e8, #fff7f1);
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 10vw, 85px);
+    font-weight: 400;
+    color: #985b68;
+}
+
+header p {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.voltar {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 28px;
+    background: #985b68;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.voltar:hover {
+    background: #784450;
+    transform: translateY(-3px);
+}
+
+.container {
+    max-width: 1200px;
+    padding: 60px 25px 90px;
+    margin: auto;
+}
+
+.instrucao {
+    text-align: center;
+    color: #a88989;
+    font-size: 14px;
+    margin-bottom: 40px;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.foto {
+    background: white;
+    padding: 8px;
+    border-radius: 9px;
+    box-shadow: 0 7px 25px #985b681a;
+    cursor: pointer;
+    transition: .35s;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+}
+
+.foto:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+.foto:nth-child(odd) {
+    transform: rotate(-1deg);
+}
+
+.foto:hover {
+    transform: translateY(-7px) rotate(0);
+    box-shadow: 0 12px 30px #985b6830;
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #fff1f0;
+    color: #a88989;
+    font-size: 13px;
+}
+
+/* FOTO AMPLIADA */
+
+#visualizador {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    inset: 0;
+    background: rgba(35, 20, 25, .95);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    cursor: pointer;
+}
+
+#visualizador img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 7px solid white;
+    border-radius: 5px;
+}
+
+.fechar {
+    position: absolute;
+    top: 15px;
+    right: 30px;
+    color: white;
+    font-size: 45px;
+}
+
+@media(max-width: 850px) {
+    .galeria {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .container {
+        padding: 40px 15px 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>Nossas lembranças ♡</h1>
+
+    <p>
+        Um cantinho especial para guardar
+        momentos que significam muito.
+    </p>
+
+    <a href="index.html" class="voltar">
+        ← Voltar para a homenagem
+    </a>
+
+</header>
+
+<main class="container">
+
+    <p class="instrucao">
+        Cada fotografia é um pedacinho da nossa história. ❤️
+        <br>
+        Clique em uma foto para vê-la maior.
+    </p>
+
+    <div class="galeria">
+
+        <div class="foto"><img src="fotos/foto1.jpg" alt="Foto 1" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto2.jpg" alt="Foto 2" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto3.jpg" alt="Foto 3" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto4.jpg" alt="Foto 4" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto5.jpg" alt="Foto 5" onclick="ampliar(this)"></div>
+
+        <div class="foto"><img src="fotos/foto6.jpg" alt="Foto 6" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto7.jpg" alt="Foto 7" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto8.jpg" alt="Foto 8" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto9.jpg" alt="Foto 9" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto10.jpg" alt="Foto 10" onclick="ampliar(this)"></div>
+
+        <div class="foto"><img src="fotos/foto11.jpg" alt="Foto 11" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto12.jpg" alt="Foto 12" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto13.jpg" alt="Foto 13" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto14.jpg" alt="Foto 14" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto15.jpg" alt="Foto 15" onclick="ampliar(this)"></div>
+
+        <div class="foto"><img src="fotos/foto16.jpg" alt="Foto 16" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto17.jpg" alt="Foto 17" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto18.jpg" alt="Foto 18" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto19.jpg" alt="Foto 19" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto20.jpg" alt="Foto 20" onclick="ampliar(this)"></div>
+
+        <div class="foto"><img src="fotos/foto21.jpg" alt="Foto 21" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto22.jpg" alt="Foto 22" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto23.jpg" alt="Foto 23" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto24.jpg" alt="Foto 24" onclick="ampliar(this)"></div>
+        <div class="foto"><img src="fotos/foto25.jpg" alt="Foto 25" onclick="ampliar(this)"></div>
+
+    </div>
+
+</main>
+
+<div id="visualizador" onclick="fecharFoto()">
+    <span class="fechar">&times;</span>
+    <img id="fotoAmpliada" src="" alt="Fotografia ampliada">
+</div>
+
+<footer>
+    Com amor, para Susanne. ♡
+</footer>
+
+<script>
+function ampliar(imagem) {
+    document.getElementById("fotoAmpliada").src = imagem.src;
+    document.getElementById("visualizador").style.display = "flex";
+}
+
+function fecharFoto() {
+    document.getElementById("visualizador").style.display = "none";
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        fecharFoto();
+    }
+});
+</script>
+
+</body>
+</html>
